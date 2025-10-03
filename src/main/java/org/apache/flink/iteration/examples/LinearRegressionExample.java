@@ -62,14 +62,12 @@ public class LinearRegressionExample {
         env.setParallelism(4);
 
         // Create initial parameters (random initialization)
-        DataStream<double[]> initParameters = env
-                .fromElements(createRandomParameters(N_DIM))
+        DataStream<double[]> initParameters = env.fromData(createRandomParameters(N_DIM))
                 .setParallelism(1);
 
         // Create training dataset
         List<Tuple2<double[], Double>> trainingData = generateTrainingData(1000, N_DIM);
-        DataStream<Tuple2<double[], Double>> dataset = env
-                .fromCollection(trainingData)
+        DataStream<Tuple2<double[], Double>> dataset = env.fromData(trainingData)
                 .setParallelism(1);
 
         // Configure iteration

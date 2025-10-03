@@ -62,9 +62,9 @@ public class IterationAPITest {
     @Test
     public void testUnboundedIteration() throws Exception {
         // Create initial values with only one element to avoid feedback loop issues
-        DataStream<Integer> initValues = env.fromElements(0);
+        DataStream<Integer> initValues = env.fromData(0);
         // Use a single element data stream to satisfy the API requirement
-        DataStream<Integer> dataStream = env.fromElements(999); // Dummy value
+        DataStream<Integer> dataStream = env.fromData(999); // Dummy value
 
         // Create iteration with a non-feedback body to avoid infinite loops
         DataStreamList result = Iterations.iterateUnboundedStreams(
@@ -86,8 +86,8 @@ public class IterationAPITest {
     @Test
     public void testBoundedIteration() throws Exception {
         // Create initial values
-        DataStream<Integer> initValues = env.fromElements(0);
-        DataStream<Integer> dataStream = env.fromElements(1, 2, 3);
+        DataStream<Integer> initValues = env.fromData(0);
+        DataStream<Integer> dataStream = env.fromData(1, 2, 3);
 
         // Configure iteration
         IterationConfig config = IterationConfig.newBuilder()
@@ -113,9 +113,9 @@ public class IterationAPITest {
     @Test
     public void testIterationWithMultipleVariables() throws Exception {
         // Create multiple initial variable streams
-        DataStream<Integer> var1 = env.fromElements(1);
-        DataStream<Integer> var2 = env.fromElements(2);
-        DataStream<Integer> data = env.fromElements(10);
+        DataStream<Integer> var1 = env.fromData(1);
+        DataStream<Integer> var2 = env.fromData(2);
+        DataStream<Integer> data = env.fromData(10);
 
         // Create iteration
         DataStreamList result = Iterations.iterateUnboundedStreams(
@@ -166,8 +166,8 @@ public class IterationAPITest {
 
     @Test
     public void testDataStreamListOperations() {
-        DataStream<Integer> stream1 = env.fromElements(1);
-        DataStream<String> stream2 = env.fromElements("test");
+        DataStream<Integer> stream1 = env.fromData(1);
+        DataStream<String> stream2 = env.fromData("test");
 
         DataStreamList list = DataStreamList.of(stream1, stream2);
 
@@ -182,16 +182,16 @@ public class IterationAPITest {
         assertThat(retrievedStream2).isEqualTo(stream2);
 
         // Test append
-        DataStream<Double> stream3 = env.fromElements(3.14);
+        DataStream<Double> stream3 = env.fromData(3.14);
         DataStreamList appendedList = list.append(stream3);
         assertThat(appendedList.size()).isEqualTo(3);
     }
 
     @Test
     public void testReplayableDataStreamList() {
-        DataStream<Integer> stream1 = env.fromElements(1);
-        DataStream<Integer> stream2 = env.fromElements(2);
-        DataStream<Integer> stream3 = env.fromElements(3);
+        DataStream<Integer> stream1 = env.fromData(1);
+        DataStream<Integer> stream2 = env.fromData(2);
+        DataStream<Integer> stream3 = env.fromData(3);
 
         ReplayableDataStreamList list = ReplayableDataStreamList
                 .replay(stream1, stream2)
